@@ -1,5 +1,6 @@
 import sys
 import random
+import project
 
 # Output
 print("Hello there!")
@@ -110,7 +111,7 @@ LISTS
 ------------------------------------------
 """
 print(mystr)
-fruits = ["mango","apple",40,38,"apple","orange"]
+fruits = ["mango","apple",40,38,"apple","Orange"]
 print("banana" not in fruits)
 print("banana" in fruits)
 print(fruits)
@@ -154,4 +155,119 @@ print("\n--LIST COMPREHENSION--")
 newlist = [x for x in fruits if "l" in x]
 print(newlist)
 newlist = [x for x in fruits if x != "apple"]
+newlist.sort()
 print(newlist)
+newlist.sort(reverse=True)
+print(newlist)
+newlist.sort(key=str.lower)
+print(newlist)
+newlist.reverse()
+print(newlist)
+listcopy = newlist.copy()
+print(listcopy)
+listcopy2 = list(newlist)
+# Join lists
+#list3 = list1 + list2
+
+#SETS
+thisset = {"apple", "banana", "cherry", "apple"}
+print(thisset)
+thisset = {"apple", "banana", "cherry", True, 1, 2}
+print(thisset)
+#add item to set
+thisset.add("avocado")
+print(thisset)
+
+#add sets
+tropical = {"papaya","guava"}
+thisset.update(tropical)
+print(thisset)
+
+#remove item from set
+# thisset.remove("bananas")
+thisset.discard("passion")
+print(thisset)
+
+score = 75
+
+if score >= 90:
+  print("Grade: A")
+elif score >= 80:
+  print("Grade: B")
+elif score >= 70:
+  print("Grade: C")
+elif score >= 60:
+  print("Grade: D")
+else:
+   print("E")
+
+day = 3
+match day:
+    case 1:
+      print("Sunday")
+    case 2:
+      print("Monday")
+    case 3:
+      print("Tuesday")
+    case 4:
+      print("Wednesday")
+    case 5:
+      print("Thursday")
+    case 6:
+      print("Friday")
+      #default
+    case _:
+      print("Sarturday")
+
+
+def sum(x,y):
+   print(f"Sum = {x+y}")
+
+sum(2,5)
+sum(11,14)
+
+def multiply(x,y):
+   return x*y
+
+print(multiply(2,3))
+
+def changecase(func):
+   def myinner(*args, **kwargs):
+      return func(*args, **kwargs).upper()
+   return myinner
+
+@changecase
+def greet(gr):
+   return f"Hello {gr}"
+
+print(greet("Collins"))
+
+def changecase(n):
+   def changecase(func):
+    def myinner(*args, **kwargs):
+        if n==1:
+            return func(*args, **kwargs).upper()
+        else:
+           return func(*args, **kwargs).lower()
+    return myinner
+   return changecase
+
+def addgreeting(func):
+  def myinner(*args, **kwargs):
+    return func(*args, **kwargs) + " Have a good day!"
+  return myinner
+
+@changecase(1)
+@addgreeting
+def greet(gr):
+   return f"Hello {gr}"
+
+print(greet("Mak"))
+
+#LAMBDA
+x = lambda a,b: a*2+b
+print(x(14,1))
+
+print(project.factorial(5))
+x=dir(project)
+print(x)
